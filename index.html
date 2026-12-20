@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dusk" data-motion="expressive">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belief — Ruang Personal &amp; Musik</title>
+  <meta name="description" content="Web personal Belief Christiano Ronaldo Sumakul: cerita singkat, playlist Spotify, audio latar, dan tautan media sosial dalam balutan antarmuka liquid glass.">
+
+  <!-- Typography: Bricolage Grotesque + DM Sans + JetBrains Mono (offline fallback ready) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/sections.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Langsung ke konten utama</a>
+
+  <!-- Real-time liquid caustic light refraction canvas -->
+  <canvas id="caustics-canvas" aria-hidden="true"></canvas>
+  <div class="optical-grain" aria-hidden="true"></div>
+
+  <!-- Maintenance Mode Overlay -->
+  <div id="maintenance-screen" class="maintenance-banner" role="dialog" aria-modal="true" aria-labelledby="maint-title">
+    <div class="glass-panel maintenance-inner">
+      <div class="brand-glyph" aria-hidden="true" style="width:48px;height:48px;font-size:1.3rem;">B</div>
+      <h1 id="maint-title" style="font-size:1.85rem;">Sedang Dirapikan</h1>
+      <p id="maint-message">Halaman ini sedang diperbarui sebentar. Balik lagi nanti ya.</p>
+      <button type="button" class="btn btn-glass btn-sm" id="maint-admin-btn">Masuk Admin</button>
+    </div>
+  </div>
+
+  <div class="site-shell">
+    <!-- Floating Liquid Glass Header -->
+    <header class="top-nav-wrap">
+      <nav class="top-nav" aria-label="Navigasi utama">
+        <div class="top-nav-surface" aria-hidden="true"></div>
+        <a href="#home" class="brand-mark" data-route="home" data-sfx="nav">
+          <span class="brand-glyph" id="brand-glyph">B</span>
+          <span id="brand-name">Belief</span>
+        </a>
+
+        <div class="nav-tabs" id="nav-tabs" role="tablist" aria-label="Halaman situs">
+          <div class="nav-droplet" id="nav-droplet" aria-hidden="true"></div>
+          <a href="#home" class="nav-link" role="tab" data-route="home" aria-current="page">Home</a>
+          <a href="#about" class="nav-link" role="tab" data-route="about">About</a>
+          <a href="#music" class="nav-link" role="tab" data-route="music">Music</a>
+          <a href="#social" class="nav-link" role="tab" data-route="social">Social</a>
+        </div>
+
+        <div class="nav-actions">
+          <button type="button" class="icon-btn" id="theme-toggle" title="Ganti tema kaca" aria-label="Ganti tema gelap atau terang" data-sfx="toggle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" id="theme-icon">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </button>
+
+          <button type="button" class="icon-btn" id="sfx-toggle" title="Suara klik" aria-label="Aktifkan atau bisukan efek suara klik" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" id="sfx-icon">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+          </button>
+
+          <button type="button" class="icon-btn" id="admin-nav-btn" title="Admin Studio" aria-label="Buka panel login admin" data-sfx="glass">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="11" width="16" height="10" rx="3"></rect>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content" class="main-stage">
+      <!-- ==================== HOME VIEW ==================== -->
+      <section id="view-home" class="route-view is-active" data-view="home" aria-labelledby="home-title">
+        <div class="container">
+          <div class="hero-stage">
+            <div class="hero-copy">
+              <div class="hero-intro" id="hero-greeting">Halo, saya Belief dari Manado</div>
+              <h1 class="hero-title" id="home-title">Ruang kecil buat musik, cerita, dan tautan.</h1>
+              <p class="hero-desc" id="home-desc">
+                Tempat santai buat nyimpan playlist Spotify yang lagi sering diputar, sedikit catatan tentang diri sendiri, dan semua kanal sosial di satu alamat.
+              </p>
+              <div class="hero-actions">
+                <a href="#music" class="btn btn-primary" data-route="music" data-sfx="primary">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                  </svg>
+                  Putar Musik
+                </a>
+                <a href="#about" class="btn btn-glass" data-route="about" data-sfx="glass">
+                  Kenal Lebih Dekat
+                </a>
+              </div>
+            </div>
+
+            <!-- Signature Interactive Liquid Acoustic Vessel -->
+            <div class="glass-panel glass-interactive hero-vessel" data-tilt>
+              <div class="vessel-stage">
+                <div class="vinyl-orb" id="home-vinyl" aria-hidden="true">
+                  <div class="vinyl-core"><span></span></div>
+                </div>
+                <div class="vessel-meta">
+                  <div class="vessel-label" id="home-vessel-label">Putaran favorit</div>
+                  <div class="vessel-track" id="home-vessel-track">OMG</div>
+                  <div class="vessel-artist" id="home-vessel-artist">NewJeans</div>
+                </div>
+              </div>
+
+              <div class="wave-canvas-wrap" aria-hidden="true">
+                <canvas id="home-wave-canvas"></canvas>
+              </div>
+
+              <div class="vessel-controls">
+                <button type="button" class="btn btn-glass btn-sm" id="hero-audio-btn" data-sfx="play">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" id="hero-audio-icon">
+                    <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                  </svg>
+                  <span id="hero-audio-label">Nyalakan Backsound</span>
+                </button>
+                <span class="mono" style="font-size:0.8rem;color:var(--ink-muted);" id="hero-sound-preset">Coastal Glass</span>
+              </div>
+
+              <div class="vessel-links" id="home-vessel-stats">
+                <div class="mini-stat">
+                  <span class="mini-stat-value" id="home-stat-value">379.879</span>
+                  <span class="mini-stat-label" id="home-stat-label">Menit dengar tahun ini</span>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-stat-value" id="home-stat-two">NewJeans</span>
+                  <span class="mini-stat-label" id="home-stat-two-label">Artis andalan</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clean editorial index strip -->
+          <div class="glass-panel home-index">
+            <div class="index-grid">
+              <article class="index-col">
+                <h2>Musik &amp; Playlist</h2>
+                <p>Putar langsung playlist Spotify pilihan atau dengarkan audio latar ambient sambil jelajahi halaman.</p>
+                <a href="#music" class="index-trigger" data-route="music" data-sfx="nav">Buka pemutar musik</a>
+              </article>
+              <article class="index-col">
+                <h2>Tentang Saya</h2>
+                <p>Sedikit latar tentang kuliah, proyek web yang lagi dikerjakan, dan hal-hal kecil yang bikin betah.</p>
+                <a href="#about" class="index-trigger" data-route="about" data-sfx="nav">Baca profil singkat</a>
+              </article>
+              <article class="index-col">
+                <h2>Media Sosial</h2>
+                <p>Mau ngobrol santai, tukar playlist, atau kolaborasi? Semua tautan aktif ada di satu daftar rapi.</p>
+                <a href="#social" class="index-trigger" data-route="social" data-sfx="nav">Lihat semua tautan</a>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ABOUT VIEW ==================== -->
+      <section id="view-about" class="route-view" data-view="about" aria-labelledby="about-title">
+        <div class="container">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title" id="about-title">Tentang Belief</h1>
+              <p class="page-subtitle" id="about-subtitle">Profil ringkas, keseharian, dan hal-hal yang lagi jadi perhatian.</p>
+            </div>
+          </div>
+
+          <div class="about-layout">
+            <aside class="glass-panel glass-interactive profile-pane" data-tilt>
+              <div class="avatar-frame" id="about-avatar-frame">
+                <span class="avatar-monogram" id="about-monogram">BC</span>
+                <img id="about-avatar-img" alt="Foto profil" hidden>
+              </div>
+              <div class="dossier-list" id="about-dossier"></div>
+            </aside>
+
+            <div class="glass-panel story-pane">
+              <div class="story-body" id="about-story-body"></div>
+
+              <div class="focus-band" id="about-focus-band">
+                <div class="focus-item">
+                  <h3>Web &amp; Antarmuka</h3>
+                  <p>Suka ngulik tampilan web yang bersih, responsif, dan terasa hidup waktu disentuh.</p>
+                </div>
+                <div class="focus-item">
+                  <h3>Kurasi Musik</h3>
+                  <p>Selalu ada playlist berbeda buat fokus belajar, jalan sore, atau sekadar rehat malam.</p>
+                </div>
+                <div class="focus-item">
+                  <h3>Kuliah &amp; Proyek</h3>
+                  <p>Lagi aktif ngerjain tugas kelompok, analisis strategi organisasi, dan eksperimen ide kecil.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MUSIC VIEW ==================== -->
+      <section id="view-music" class="route-view" data-view="music" aria-labelledby="music-title">
+        <div class="container">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title" id="music-title">Ruang Musik</h1>
+              <p class="page-subtitle" id="music-subtitle">Playlist Spotify yang bisa langsung diputar di sini plus audio latar pilihan.</p>
+            </div>
+            <button type="button" class="btn btn-glass btn-sm" id="music-open-admin-btn" data-sfx="glass">
+              Atur dari Admin
+            </button>
+          </div>
+
+          <div class="music-grid">
+            <!-- Spotify Embed Player -->
+            <div class="glass-panel spotify-panel">
+              <div class="panel-head">
+                <div>
+                  <h2 id="spotify-section-title">Playlist Spotify</h2>
+                  <p class="panel-note" id="spotify-status-note">Tempel link playlist Spotify kamu di bawah atau simpan permanen lewat Admin.</p>
+                </div>
+                <a id="spotify-external-link" class="btn btn-glass btn-sm" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" hidden data-sfx="social">
+                  Buka di Spotify
+                </a>
+              </div>
+
+              <form class="spotify-quick-form" id="spotify-quick-form">
+                <input
+                  type="text"
+                  class="input"
+                  id="spotify-quick-input"
+                  placeholder="https://open.spotify.com/playlist/..."
+                  aria-label="Tautan playlist, album, atau lagu Spotify">
+                <button type="submit" class="btn btn-primary btn-sm" data-sfx="primary">Muat Playlist</button>
+              </form>
+
+              <div class="spotify-stage" id="spotify-stage">
+                <div class="spotify-empty" id="spotify-empty">
+                  <div class="spotify-empty-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="9"></circle>
+                      <path d="M8 10.5c2.7-.8 5.8-.6 8.3.8"></path>
+                      <path d="M8.7 13.7c2.1-.6 4.6-.4 6.5.6"></path>
+                      <path d="M9.5 16.6c1.5-.4 3.2-.2 4.6.5"></path>
+                    </svg>
+                  </div>
+                  <h3 style="font-size:1.18rem;">Belum ada playlist Spotify tertaut</h3>
+                  <p>Salin tautan dari Spotify (Bagikan lalu Salin link playlist), tempel ke kolom di atas atau di menu Admin Studio untuk langsung memutar lagunya di dalam web ini.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Local Ambient & Track Queue Deck -->
+            <div class="glass-panel glass-interactive deck-panel" data-tilt>
+              <div class="panel-head">
+                <div>
+                  <h2>Daftar Putar Pilihan</h2>
+                  <p class="panel-note">Klik lagu untuk nada kaca dan info trek</p>
+                </div>
+                <button type="button" class="icon-btn" id="deck-play-btn" aria-label="Putar atau jeda backsound" data-sfx="play">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" id="deck-play-icon">
+                    <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="wave-canvas-wrap" aria-hidden="true">
+                <canvas id="music-wave-canvas"></canvas>
+              </div>
+
+              <div class="track-list" id="track-list" role="list"></div>
+            </div>
+          </div>
+
+          <div class="glass-panel music-metrics" id="music-metrics-strip">
+            <div class="metric-block">
+              <span class="metric-val" id="metric-minutes">379.879</span>
+              <span class="metric-lbl" id="metric-minutes-label">Menit mendengarkan</span>
+            </div>
+            <div class="metric-block">
+              <span class="metric-val" id="metric-top-artist">NewJeans</span>
+              <span class="metric-lbl">Artis favorit</span>
+            </div>
+            <div class="metric-block">
+              <span class="metric-val" id="metric-top-track">OMG</span>
+              <span class="metric-lbl">Lagu paling diputar</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SOCIAL VIEW ==================== -->
+      <section id="view-social" class="route-view" data-view="social" aria-labelledby="social-title">
+        <div class="container">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title" id="social-title">Media Sosial</h1>
+              <p class="page-subtitle" id="social-subtitle">Pilih kanal paling nyaman buat sapa, kirim pesan, atau tukar rekomendasi lagu.</p>
+            </div>
+          </div>
+
+          <div class="glass-panel social-shell" id="social-list"></div>
+        </div>
+      </section>
+
+      <!-- ==================== ADMIN VIEW ==================== -->
+      <section id="view-admin" class="route-view" data-view="admin" aria-labelledby="admin-title">
+        <div class="container">
+          <div class="glass-panel admin-shell">
+            <div class="admin-header">
+              <div>
+                <h1 id="admin-title" style="font-size:1.75rem;">Admin Studio</h1>
+                <p style="font-size:0.9rem;color:var(--ink-muted);margin-top:4px;">Kelola backsound, playlist Spotify, profil, media sosial, dan tema kaca langsung dari browser.</p>
+              </div>
+              <div style="display:inline-flex;gap:8px;flex-wrap:wrap;">
+                <a href="#home" class="btn btn-glass btn-sm" data-route="home" data-sfx="nav">Lihat Web</a>
+                <button type="button" class="btn btn-danger btn-sm" id="admin-logout-btn" data-sfx="toggle">Keluar</button>
+              </div>
+            </div>
+
+            <div class="admin-subtabs" role="tablist" aria-label="Menu pengaturan admin">
+              <button type="button" class="admin-tab is-active" data-admin-tab="overview" data-sfx="nav">Ringkasan</button>
+              <button type="button" class="admin-tab" data-admin-tab="backsound" data-sfx="nav">Backsound</button>
+              <button type="button" class="admin-tab" data-admin-tab="music" data-sfx="nav">Musik &amp; Spotify</button>
+              <button type="button" class="admin-tab" data-admin-tab="profile" data-sfx="nav">Profil &amp; Konten</button>
+              <button type="button" class="admin-tab" data-admin-tab="social" data-sfx="nav">Sosial Media</button>
+              <button type="button" class="admin-tab" data-admin-tab="appearance" data-sfx="nav">Tema, Suara &amp; Sistem</button>
+            </div>
+
+            <!-- Tab: Overview -->
+            <div class="admin-pane is-active" data-admin-pane="overview">
+              <div class="stat-strip" id="admin-stats-strip">
+                <div class="stat-tile"><strong id="stat-views">0</strong><span>Kunjungan lokal browser ini</span></div>
+                <div class="stat-tile"><strong id="stat-sfx-clicks">0</strong><span>Interaksi suara SFX</span></div>
+                <div class="stat-tile"><strong id="stat-tracks">0</strong><span>Lagu di daftar putar</span></div>
+                <div class="stat-tile"><strong id="stat-socials">0</strong><span>Kanal sosial aktif</span></div>
+              </div>
+
+              <div class="admin-grid-2">
+                <div class="glass-inset admin-block">
+                  <h3>Status Audio Saat Ini</h3>
+                  <p style="font-size:0.9rem;" id="overview-audio-status">Sumber: Preset bawaan (Coastal Glass)</p>
+                  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-primary btn-sm" id="overview-test-bg" data-sfx="play">Tes Putar Backsound</button>
+                    <button type="button" class="btn btn-glass btn-sm" id="overview-goto-bg" data-sfx="glass">Atur Backsound</button>
+                  </div>
+                </div>
+                <div class="glass-inset admin-block">
+                  <h3>Catatan Penyimpanan</h3>
+                  <p style="font-size:0.9rem;">Semua perubahan tersimpan otomatis di browser ini (localStorage dan IndexedDB untuk file audio/foto). Gunakan fitur Export JSON di tab Tema, Suara &amp; Sistem untuk backup atau pindah perangkat.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab: Backsound -->
+            <div class="admin-pane" data-admin-pane="backsound">
+              <div class="admin-grid-2">
+                <div class="glass-inset admin-block">
+                  <h3>Sumber Backsound Web</h3>
+
+                  <div class="field">
+                    <label for="cfg-bg-enabled">Status Backsound</label>
+                    <label class="switch">
+                      <input type="checkbox" id="cfg-bg-enabled">
+                      <span class="switch-track"><span class="switch-thumb"></span></span>
+                      <span>Aktifkan pemutar backsound di web</span>
+                    </label>
+                  </div>
+
+                  <div class="field">
+                    <label for="cfg-bg-source">Pilih Sumber Audio</label>
+                    <select id="cfg-bg-source" class="select">
+                      <option value="preset">Preset Ambient Bawaan (Offline Web Audio)</option>
+                      <option value="url">Tautan Langsung MP3 / OGG / WAV</option>
+                      <option value="upload">File Audio Upload (IndexedDB Browser)</option>
+                    </select>
+                  </div>
+
+                  <div class="field" id="bg-preset-wrap">
+                    <label for="cfg-bg-preset">Suasana Ambient</label>
+                    <select id="cfg-bg-preset" class="select">
+                      <option value="coastal">Coastal Glass (Ombak tenang dan kord kaca)</option>
+                      <option value="rain">Late Night Rain (Hujan halus dan vinyl)</option>
+                      <option value="lofi">Sunlit Lo-Fi Pulse (Ritme hangat lembut)</option>
+                      <option value="horizon">Minimalist Horizon (Drone ambient tenang)</option>
+                    </select>
+                  </div>
+
+                  <div class="field" id="bg-url-wrap" hidden>
+                    <label for="cfg-bg-url">URL File Audio</label>
+                    <input type="url" id="cfg-bg-url" class="input" placeholder="https://contoh.com/lagu-ambient.mp3">
+                    <input type="text" id="cfg-bg-url-label" class="input" placeholder="Judul tampil (mis. Evening Breeze)" style="margin-top:6px;">
+                  </div>
+
+                  <div class="field" id="bg-upload-wrap" hidden>
+                    <label for="cfg-bg-file">Upload File MP3 / WAV / OGG (maks ~20 MB)</label>
+                    <div class="file-drop">
+                      <span id="bg-upload-filename" style="font-size:0.88rem;color:var(--ink-secondary);">Belum ada file diunggah</span>
+                      <div style="display:inline-flex;gap:8px;flex-wrap:wrap;">
+                        <label class="btn btn-glass btn-sm" style="cursor:pointer;">
+                          Pilih File
+                          <input type="file" id="cfg-bg-file" accept="audio/*" hidden>
+                        </label>
+                        <button type="button" class="btn btn-danger btn-sm" id="cfg-bg-file-clear">Hapus</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="glass-inset admin-block">
+                  <h3>Pengaturan Putar &amp; Fade</h3>
+
+                  <div class="field">
+                    <label for="cfg-bg-volume">Volume Backsound Default (<span id="lbl-bg-volume" class="mono">42%</span>)</label>
+                    <input type="range" id="cfg-bg-volume" class="range" min="0" max="100" value="42">
+                  </div>
+
+                  <div class="field">
+                    <label for="cfg-bg-fade">Durasi Fade-in (<span id="lbl-bg-fade" class="mono">1.4s</span>)</label>
+                    <input type="range" id="cfg-bg-fade" class="range" min="2" max="40" value="14">
+                  </div>
+
+                  <label class="switch">
+                    <input type="checkbox" id="cfg-bg-autoplay">
+                    <span class="switch-track"><span class="switch-thumb"></span></span>
+                    <span>Otomatis mulai saat klik pertama pengunjung</span>
+                  </label>
+
+                  <label class="switch">
+                    <input type="checkbox" id="cfg-bg-duck">
+                    <span class="switch-track"><span class="switch-thumb"></span></span>
+                    <span>Kecilkan backsound otomatis saat fokus tab Musik</span>
+                  </label>
+
+                  <label class="switch">
+                    <input type="checkbox" id="cfg-bg-dock">
+                    <span class="switch-track"><span class="switch-thumb"></span></span>
+                    <span>Tampilkan mini-dock backsound di pojok bawah</span>
+                  </label>
+
+                  <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:6px;">
+                    <button type="button" class="btn btn-primary btn-sm" id="save-backsound-btn" data-sfx="save">Simpan Backsound</button>
+                    <button type="button" class="btn btn-glass btn-sm" id="preview-backsound-btn" data-sfx="play">Putar / Jeda</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab: Music & Spotify -->
+            <div class="admin-pane" data-admin-pane="music">
+              <div class="glass-inset admin-block">
+                <h3>Pengaturan Embed Spotify</h3>
+                <div class="admin-grid-2">
+                  <div class="field">
+                    <label for="cfg-spotify-url">Link Playlist / Album / Lagu Spotify</label>
+                    <input type="text" id="cfg-spotify-url" class="input" placeholder="https://open.spotify.com/playlist/...">
+                  </div>
+                  <div class="field">
+                    <label for="cfg-spotify-title">Judul Bagian Playlist</label>
+                    <input type="text" id="cfg-spotify-title" class="input" placeholder="Playlist Andalan">
+                  </div>
+                  <div class="field">
+                    <label for="cfg-spotify-theme">Tema Player Spotify</label>
+                    <select id="cfg-spotify-theme" class="select">
+                      <option value="0">Gelap (Selaras Sea-Glass Dusk)</option>
+                      <option value="1">Terang (Selaras Morning Frost)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="cfg-spotify-compact">Tinggi Pemutar</label>
+                    <select id="cfg-spotify-compact" class="select">
+                      <option value="full">Tinggi penuh (daftar lagu terlihat)</option>
+                      <option value="compact">Ringkas (mini player)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="admin-grid-3">
+                  <div class="field">
+                    <label for="cfg-metric-minutes">Statistik Menit Dengar</label>
+                    <input type="text" id="cfg-metric-minutes" class="input" placeholder="379.879">
+                  </div>
+                  <div class="field">
+                    <label for="cfg-metric-artist">Artis Andalan</label>
+                    <input type="text" id="cfg-metric-artist" class="input" placeholder="NewJeans">
+                  </div>
+                  <div class="field">
+                    <label for="cfg-metric-track">Lagu Paling Diputar</label>
+                    <input type="text" id="cfg-metric-track" class="input" placeholder="OMG">
+                  </div>
+                </div>
+
+                <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-primary btn-sm" id="save-spotify-btn" data-sfx="save">Simpan Pengaturan Spotify</button>
+                  <label class="switch">
+                    <input type="checkbox" id="cfg-show-metrics">
+                    <span class="switch-track"><span class="switch-thumb"></span></span>
+                    <span>Tampilkan strip statistik dengar</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="glass-inset admin-block">
+                <div class="admin-row-between">
+                  <h3>Daftar Trek Pilihan</h3>
+                  <button type="button" class="btn btn-glass btn-sm" id="add-track-btn" data-sfx="glass">Tambah Trek</button>
+                </div>
+                <div class="crud-list" id="admin-track-list"></div>
+                <div>
+                  <button type="button" class="btn btn-primary btn-sm" id="save-tracks-btn" data-sfx="save">Simpan Daftar Trek</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab: Profile & Content -->
+            <div class="admin-pane" data-admin-pane="profile">
+              <div class="admin-grid-2">
+                <div class="glass-inset admin-block">
+                  <h3>Identitas &amp; Beranda</h3>
+                  <div class="field">
+                    <label for="cfg-brand-name">Nama Pendek / Brand Header</label>
+                    <input type="text" id="cfg-brand-name" class="input">
+                  </div>
+                  <div class="field">
+                    <label for="cfg-full-name">Nama Lengkap</label>
+                    <input type="text" id="cfg-full-name" class="input">
+                  </div>
+                  <div class="field">
+                    <label for="cfg-greeting">Sapaan Kecil di Atas Judul</label>
+                    <input type="text" id="cfg-greeting" class="input">
+                  </div>
+                  <div class="field">
+                    <label for="cfg-hero-title">Judul Utama Home</label>
+                    <input type="text" id="cfg-hero-title" class="input">
+                  </div>
+                  <div class="field">
+                    <label for="cfg-hero-desc">Kalimat Deskripsi Home</label>
+                    <textarea id="cfg-hero-desc" class="textarea"></textarea>
+                  </div>
+                </div>
+
+                <div class="glass-inset admin-block">
+                  <h3>Foto Profil &amp; Bio</h3>
+                  <div class="file-drop">
+                    <span id="avatar-upload-status" style="font-size:0.88rem;color:var(--ink-secondary);">Memakai monogram default</span>
+                    <div style="display:inline-flex;gap:8px;flex-wrap:wrap;">
+                      <label class="btn btn-glass btn-sm" style="cursor:pointer;">
+                        Upload Foto
+                        <input type="file" id="cfg-avatar-file" accept="image/*" hidden>
+                      </label>
+                      <button type="button" class="btn btn-danger btn-sm" id="cfg-avatar-clear">Hapus</button>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="cfg-location">Lokasi</label>
+                    <input type="text" id="cfg-location" class="input">
+                  </div>
+                  <div class="field">
+                    <label for="cfg-role">Aktivitas / Peran Sekarang</label>
+                    <input type="text" id="cfg-role" class="input">
+                  </div>
+                  <div class="field">
+                    <label for="cfg-bio">Paragraf Bio (pisahkan paragraf dengan baris kosong)</label>
+                    <textarea id="cfg-bio" class="textarea" style="min-height:140px;"></textarea>
+                  </div>
+                  <div class="field">
+                    <label for="cfg-footer-note">Catatan Footer</label>
+                    <input type="text" id="cfg-footer-note" class="input">
+                  </div>
+                </div>
+              </div>
+              <div>
+                <button type="button" class="btn btn-primary btn-sm" id="save-profile-btn" data-sfx="save">Simpan Profil &amp; Konten</button>
+              </div>
+            </div>
+
+            <!-- Tab: Social Media -->
+            <div class="admin-pane" data-admin-pane="social">
+              <div class="glass-inset admin-block">
+                <div class="admin-row-between">
+                  <h3>Kelola Tautan Sosial Media</h3>
+                  <button type="button" class="btn btn-glass btn-sm" id="add-social-btn" data-sfx="glass">Tambah Kanal</button>
+                </div>
+                <div class="crud-list" id="admin-social-list"></div>
+                <div>
+                  <button type="button" class="btn btn-primary btn-sm" id="save-socials-btn" data-sfx="save">Simpan Tautan Sosial</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab: Appearance, SFX & System -->
+            <div class="admin-pane" data-admin-pane="appearance">
+              <div class="admin-grid-2">
+                <div class="glass-inset admin-block">
+                  <h3>Tampilan Liquid Glass</h3>
+                  <div class="field">
+                    <label for="cfg-theme">Mode Kaca</label>
+                    <select id="cfg-theme" class="select">
+                      <option value="dusk">Sea-Glass Dusk (Gelap laut tenang)</option>
+                      <option value="frost">Morning Frost (Terang berkabut sejuk)</option>
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label>Warna Aksen Cahaya</label>
+                    <div class="accent-swatches" id="accent-swatches"></div>
+                  </div>
+
+                  <div class="field">
+                    <label for="cfg-blur">Intensitas Blur Kaca (<span id="lbl-blur" class="mono">22px</span>)</label>
+                    <input type="range" id="cfg-blur" class="range" min="10" max="34" value="22">
+                  </div>
+
+                  <div class="field">
+                    <label for="cfg-opacity">Ketebalan Lapisan Kaca (<span id="lbl-opacity" class="mono">8%</span>)</label>
+                    <input type="range" id="cfg-opacity" class="range" min="4" max="22" value="8">
+                  </div>
+
+                  <div class="field">
+                    <label for="cfg-motion">Karakter Animasi</label>
+                    <select id="cfg-motion" class="select">
+                      <option value="expressive">Ekspresif (Cair, parallax &amp; caustics aktif)</option>
+                      <option value="subtle">Halus (Gerakan ringan hemat baterai)</option>
+                      <option value="reduced">Tenang (Minim animasi)</option>
+                    </select>
+                  </div>
+
+                  <button type="button" class="btn btn-primary btn-sm" id="save-appearance-btn" data-sfx="save">Simpan Tampilan</button>
+                </div>
+
+                <div class="glass-inset admin-block">
+                  <h3>Efek Suara Klik (SFX)</h3>
+                  <div class="field">
+                    <label for="cfg-sfx-pack">Karakter Suara</label>
+                    <select id="cfg-sfx-pack" class="select">
+                      <option value="crystal">Liquid Crystal (Tetesan air &amp; lonceng kaca)</option>
+                      <option value="ceramic">Soft Ceramic (Ketukan keramik lembut)</option>
+                      <option value="analog">Muted Analog (Klik vinyl hangat)</option>
+                      <option value="off">Mati (Tanpa efek suara)</option>
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label for="cfg-sfx-vol">Volume SFX (<span id="lbl-sfx-vol" class="mono">65%</span>)</label>
+                    <input type="range" id="cfg-sfx-vol" class="range" min="0" max="100" value="65">
+                  </div>
+
+                  <p style="font-size:0.86rem;color:var(--ink-muted);">Uji variasi suara interaksi:</p>
+                  <div class="sfx-board">
+                    <button type="button" class="btn btn-glass btn-sm" data-sfx-test="nav">Tab Navigasi</button>
+                    <button type="button" class="btn btn-glass btn-sm" data-sfx-test="primary">Tombol Utama</button>
+                    <button type="button" class="btn btn-glass btn-sm" data-sfx-test="glass">Sentuh Kaca</button>
+                    <button type="button" class="btn btn-glass btn-sm" data-sfx-test="toggle">Saklar</button>
+                    <button type="button" class="btn btn-glass btn-sm" data-sfx-test="play">Mulai Audio</button>
+                    <button type="button" class="btn btn-glass btn-sm" data-sfx-test="save">Simpan Data</button>
+                    <button type="button" class="btn btn-glass btn-sm" data-sfx-test="error">Salah Sandi</button>
+                    <button type="button" class="btn btn-glass btn-sm" data-sfx-test="note">Nada Trek</button>
+                  </div>
+
+                  <button type="button" class="btn btn-primary btn-sm" id="save-sfx-btn" data-sfx="save">Simpan Efek Suara</button>
+                </div>
+              </div>
+
+              <div class="glass-inset admin-block">
+                <h3>Keamanan, Maintenance &amp; Backup</h3>
+                <div class="admin-grid-2">
+                  <div style="display:flex;flex-direction:column;gap:12px;">
+                    <div class="field">
+                      <label for="cfg-admin-user">Username Admin Baru</label>
+                      <input type="text" id="cfg-admin-user" class="input" placeholder="admin">
+                    </div>
+                    <div class="field">
+                      <label for="cfg-admin-pass">Password Admin Baru (kosongkan jika tidak diubah)</label>
+                      <input type="password" id="cfg-admin-pass" class="input" placeholder="Minimal 6 karakter">
+                    </div>
+                    <button type="button" class="btn btn-glass btn-sm" id="save-security-btn" style="align-self:flex-start;" data-sfx="save">Perbarui Kredensial</button>
+                  </div>
+
+                  <div style="display:flex;flex-direction:column;gap:12px;">
+                    <label class="switch">
+                      <input type="checkbox" id="cfg-maintenance">
+                      <span class="switch-track"><span class="switch-thumb"></span></span>
+                      <span>Aktifkan Mode Perbaikan untuk pengunjung</span>
+                    </label>
+                    <div class="field">
+                      <label for="cfg-maintenance-msg">Pesan Mode Perbaikan</label>
+                      <input type="text" id="cfg-maintenance-msg" class="input">
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:4px;">
+                      <button type="button" class="btn btn-glass btn-sm" id="export-json-btn" data-sfx="save">Export JSON</button>
+                      <label class="btn btn-glass btn-sm" style="cursor:pointer;">
+                        Import JSON
+                        <input type="file" id="import-json-input" accept=".json,application/json" hidden>
+                      </label>
+                      <button type="button" class="btn btn-danger btn-sm" id="reset-all-btn" data-sfx="error">Reset Default</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span id="footer-note">Dibuat oleh Belief Christiano Ronaldo Sumakul</span>
+        <div class="footer-links">
+          <a href="#home" data-route="home" data-sfx="nav">Home</a>
+          <a href="#music" data-route="music" data-sfx="nav">Music</a>
+          <a href="#social" data-route="social" data-sfx="nav">Social</a>
+          <button type="button" id="footer-admin-btn" data-sfx="glass">Admin</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Persistent Floating Backsound Dock -->
+  <div class="sound-dock" id="sound-dock" role="region" aria-label="Kontrol backsound">
+    <button type="button" class="sound-dock-toggle" id="dock-toggle-btn" aria-label="Putar atau jeda backsound" data-sfx="play">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" id="dock-play-icon">
+        <polygon points="6 4 20 12 6 20 6 4"></polygon>
+      </svg>
+    </button>
+    <div class="sound-dock-info">
+      <span class="sound-dock-title" id="dock-title">Coastal Glass</span>
+      <span class="sound-dock-sub" id="dock-sub">Backsound siap</span>
+    </div>
+    <div class="sound-dock-bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="sound-dock-vol">
+      <input type="range" class="range" id="dock-vol-slider" min="0" max="100" value="42" aria-label="Volume backsound">
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div class="overlay" id="login-overlay" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <div class="glass-panel overlay-card" id="login-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+        <h2 id="login-title" style="font-size:1.5rem;">Login Admin</h2>
+        <button type="button" class="icon-btn" id="login-close-btn" aria-label="Tutup login" data-sfx="toggle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+      <p style="font-size:0.9rem;color:var(--ink-secondary);margin-bottom:18px;">
+        Masuk untuk mengubah backsound, playlist Spotify, profil, sosial media, dan efek suara situs.
+      </p>
+      <form id="login-form" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="field">
+          <label for="login-user">Username</label>
+          <input type="text" id="login-user" class="input" autocomplete="username" placeholder="admin" required>
+        </div>
+        <div class="field">
+          <label for="login-pass">Password</label>
+          <input type="password" id="login-pass" class="input" autocomplete="current-password" placeholder="Masukkan password" required>
+        </div>
+        <p id="login-error" style="font-size:0.86rem;color:var(--danger);min-height:1.2em;"></p>
+        <button type="submit" class="btn btn-primary" id="login-submit-btn">Masuk ke Admin Studio</button>
+      </form>
+      <p style="font-size:0.8rem;color:var(--ink-muted);margin-top:16px;padding-top:12px;border-top:1px solid var(--glass-border-soft);">
+        Kredensial awal lokal: <span class="mono">admin</span> / <span class="mono">liquid2026</span> (ubah di tab Sistem setelah masuk).
+      </p>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts (ordered IIFE modules for full compatibility over both file:// and http://) -->
+  <script src="js/storage.js"></script>
+  <script src="js/sound-engine.js"></script>
+  <script src="js/backsound.js"></script>
+  <script src="js/caustics.js"></script>
+  <script src="js/spotify.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
