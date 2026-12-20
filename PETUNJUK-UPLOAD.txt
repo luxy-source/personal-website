@@ -1,7 +1,0 @@
-CARA UPLOAD KE INFINITYFREE
-1. Login ke InfinityFree, buka File Manager (atau pakai FTP seperti FileZilla).
-2. Masuk ke folder htdocs (di InfinityFree, folder ini setara public_html).
-3. Upload SEMUA isi folder public_html ini (index.html, style.css, script.js, folder assets) langsung ke dalam htdocs, jangan di dalam subfolder.
-4. Edit bagian CONFIG di atas script.js untuk nama, bio, link sosial, playlist Spotify, WhatsApp, dan email.
-5. Ganti URL og:image dan og:url di index.html dengan domain kamu.
-6. Buka domain kamu. Kalau tampilan lama masih muncul, tekan Ctrl+F5.
