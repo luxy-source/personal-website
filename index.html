@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dusk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0c1922" id="meta-theme-color" />
+  <meta name="description" content="Ruang kecil buat musik, cerita, dan tautan — Belief Christiano Ronaldo Sumakul." />
+  <title>Belief — Ruang Musik, Cerita &amp; Tautan</title>
+
+  <!-- Fonts: Bricolage Grotesque, DM Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/glass.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Loncat ke konten utama</a>
+
+  <!-- Dynamic Liquid Caustics Background -->
+  <canvas id="caustics-canvas" aria-hidden="true"></canvas>
+
+  <!-- Minimal Floating Topbar -->
+  <header class="topbar" role="banner">
+    <div class="topbar-pill">
+      <a href="#home" class="brand-mark" data-nav-target="home" aria-label="Beranda Belief">
+        <span class="brand-orb" aria-hidden="true"></span>
+        <span class="brand-name" id="brand-name">Belief</span>
+      </a>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="btn-sfx-toggle" aria-label="Efek suara klik" title="Toggle SFX Klik">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H2v6h4l5 4V5Z"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-theme-toggle" aria-label="Ganti tema Dusk atau Frost" title="Ganti Tema Dusk / Frost">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-open-admin" aria-label="Buka Admin Studio" title="Admin Studio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="site-shell">
+    <main id="main-content" class="container">
+
+      <!-- ==================== HOME SECTION ==================== -->
+      <section id="home" class="hero-section" data-section="home" aria-labelledby="hero-title">
+        <div class="hero-grid">
+          <article class="glass-card is-interactive hero-main" data-reveal-card>
+            <div class="hero-badges">
+              <span class="chip"><span class="chip-dot" aria-hidden="true"></span><span id="hero-status-text">Online · Ngulik Web</span></span>
+              <span class="chip" id="hero-location">Manado, Sulawesi Utara</span>
+            </div>
+
+            <div>
+              <h1 id="hero-title" class="hero-title" data-split-words>Ruang kecil buat musik, cerita, dan tautan.</h1>
+              <p class="hero-tagline" id="hero-tagline" style="margin-top:1rem;">Halo, saya Belief Christiano Ronaldo Sumakul. Selamat datang di ruang liquid glass tempat saya menyimpan playlist favorit, trek audio lokal, catatan singkat, dan tautan sosial.</p>
+            </div>
+
+            <div class="hero-cta-row">
+              <button type="button" class="btn btn-primary" id="btn-hero-music" data-nav-target="music">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="18" r="4"/><path d="M12 18V2l7 4"/></svg>
+                Putar Musik
+              </button>
+              <button type="button" class="btn" id="btn-hero-about" data-nav-target="about">
+                Tentang Saya
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <aside class="hero-side">
+            <article class="glass-card is-interactive sound-card" id="sound-card" data-reveal-card>
+              <div class="sound-card-head">
+                <div>
+                  <div class="section-eyebrow" style="margin-bottom:2px;">Backsound Ambient</div>
+                  <strong id="sound-card-status" style="font-size:0.96rem;">Coastal Glass · Siap</strong>
+                </div>
+                <button type="button" class="btn btn-sm btn-primary" id="btn-backsound-toggle" aria-pressed="false">Mulai</button>
+              </div>
+              <div class="acoustic-wave" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="preset-row" id="hero-preset-row" role="group" aria-label="Preset ambient backsound"></div>
+            </article>
+
+            <article class="glass-card is-interactive quick-stats-card" data-reveal-card>
+              <div class="stat-tile">
+                <span class="stat-val mono" id="stat-minutes">379.879</span>
+                <span class="stat-lbl">Menit dengar tahun ini</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-val mono" id="stat-tracks">5</span>
+                <span class="stat-lbl">Trek di pustaka</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-val mono" id="stat-socials">6</span>
+                <span class="stat-lbl">Kanal sosial aktif</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-val" id="stat-theme">Dusk</span>
+                <span class="stat-lbl">Suasana kaca</span>
+              </div>
+            </article>
+          </aside>
+        </div>
+
+        <!-- Editable Quick Notes / Mini Stories -->
+        <div class="notes-grid" id="home-notes-grid"></div>
+      </section>
+
+      <!-- ==================== ABOUT SECTION ==================== -->
+      <section id="about" class="page-section" data-section="about" aria-labelledby="about-heading">
+        <div class="section-header">
+          <span class="section-eyebrow">01 · Tentang</span>
+          <h2 id="about-heading" class="section-title" data-split-words>Mengulik antarmuka ringan, jujur, dan tenang.</h2>
+          <p class="section-lead">Ringkasan singkat soal aktivitas, minat tampilan web, dan ruang kecil yang terus diperbarui lewat Admin Studio.</p>
+        </div>
+
+        <div class="about-grid">
+          <article class="glass-card is-interactive about-bio" data-reveal-card>
+            <div id="about-bio-body" class="prose-measure"></div>
+            <div class="hero-cta-row">
+              <button type="button" class="btn btn-sm" data-nav-target="social">Lihat Tautan Sosial</button>
+              <button type="button" class="btn btn-sm" id="btn-about-open-admin">Kelola dari Admin Studio</button>
+            </div>
+          </article>
+
+          <aside class="glass-card is-interactive about-meta-card" data-reveal-card>
+            <div class="meta-row">
+              <span class="meta-key">Nama</span>
+              <span class="meta-val" id="about-meta-name">Belief Christiano Ronaldo Sumakul</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Domisili</span>
+              <span class="meta-val" id="about-meta-location">Manado, Sulawesi Utara</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Peran</span>
+              <span class="meta-val" id="about-meta-role">Mahasiswa &amp; Penikmat Antarmuka Web</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Fokus</span>
+              <span class="meta-val" id="about-meta-focus">Liquid Glass UI · Web Audio</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Audio Storage</span>
+              <span class="meta-val mono" id="about-meta-audio">IndexedDB v2</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== MUSIC SECTION ==================== -->
+      <section id="music" class="page-section" data-section="music" aria-labelledby="music-heading">
+        <div class="section-header">
+          <span class="section-eyebrow">02 · Musik &amp; Audio</span>
+          <h2 id="music-heading" class="section-title" data-split-words>Putar file lokal, preset ambient, dan Spotify.</h2>
+          <p class="section-lead">Semua lagu yang diunggah dari perangkat tersimpan aman di IndexedDB dengan pemulihan URL otomatis dan tersinkron ke Floating Pill.</p>
+        </div>
+
+        <div class="music-layout">
+          <!-- Main Unified Player Deck -->
+          <article class="glass-card is-interactive player-deck" data-reveal-card>
+            <div class="now-playing-banner">
+              <div class="deck-art" id="deck-art" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+              </div>
+              <div class="deck-info">
+                <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+                  <span class="source-badge" id="deck-source-badge">Ambient</span>
+                  <span class="muted mono" style="font-size:0.75rem;" id="deck-status-label">Siap diputar</span>
+                </div>
+                <h3 class="deck-title" id="deck-title">Coastal Glass</h3>
+                <div class="deck-artist" id="deck-artist">Ambient Synth · Belief Studio</div>
+              </div>
+            </div>
+
+            <div>
+              <input type="range" class="range-slider" id="deck-seek" min="0" max="100" value="0" step="0.1" aria-label="Geser posisi lagu" />
+              <div class="sheet-time">
+                <span id="deck-time-cur">0:00</span>
+                <span id="deck-time-dur">--:--</span>
+              </div>
+            </div>
+
+            <div class="deck-controls">
+              <div class="deck-transport">
+                <button type="button" class="icon-btn" id="btn-deck-shuffle" aria-label="Acak urutan lagu" title="Shuffle">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+                </button>
+                <button type="button" class="icon-btn" id="btn-deck-prev" aria-label="Lagu sebelumnya" title="Sebelumnya">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+                </button>
+                <button type="button" class="pill-play-btn" style="width:48px;height:48px;" id="btn-deck-play" aria-label="Putar atau jeda">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+                <button type="button" class="icon-btn" id="btn-deck-next" aria-label="Lagu berikutnya" title="Berikutnya">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zm-10 12 8.5-6L6 6z"/></svg>
+                </button>
+                <button type="button" class="icon-btn" id="btn-deck-repeat" aria-label="Ulangi lagu" title="Repeat: Off">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+                </button>
+              </div>
+              <div class="deck-volume">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                <input type="range" class="range-slider" id="deck-volume" min="0" max="1" step="0.01" value="0.72" aria-label="Volume pemutar" />
+              </div>
+            </div>
+
+            <div class="library-toolbar">
+              <div class="filter-pills" id="music-filter-pills" role="group" aria-label="Filter sumber musik">
+                <button type="button" class="preset-pill is-active" data-filter="all">Semua</button>
+                <button type="button" class="preset-pill" data-filter="file">File Lokal</button>
+                <button type="button" class="preset-pill" data-filter="ambient">Ambient</button>
+                <button type="button" class="preset-pill" data-filter="url">URL</button>
+              </div>
+              <button type="button" class="btn btn-sm" id="btn-quick-upload-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                Tambah File
+              </button>
+            </div>
+
+            <div class="track-list" id="track-list" data-lenis-prevent aria-label="Daftar putar"></div>
+          </article>
+
+          <!-- Side Column: Wrapped Stats + Spotify Embed -->
+          <div class="music-side">
+            <article class="glass-card is-interactive stats-card" data-reveal-card>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+                <h3 style="font-size:1.05rem;">Sorotan Dengar</h3>
+                <span class="source-badge">Wrapped</span>
+              </div>
+              <div class="highlight-grid">
+                <div class="highlight-tile">
+                  <div class="highlight-num mono" id="highlight-minutes">379.879</div>
+                  <div class="highlight-label">Total menit dengar yang dicatat</div>
+                </div>
+                <div class="highlight-tile is-half">
+                  <div class="highlight-num" id="highlight-artist-name">NewJeans</div>
+                  <div class="highlight-label" id="highlight-artist-rank">Top Artist #3</div>
+                </div>
+                <div class="highlight-tile is-half">
+                  <div class="highlight-num" id="highlight-song-name">OMG</div>
+                  <div class="highlight-label" id="highlight-song-rank">Top Song #4</div>
+                </div>
+              </div>
+              <div id="extra-highlights-wrap" style="display:flex;flex-direction:column;gap:0.45rem;"></div>
+            </article>
+
+            <article class="glass-card is-interactive spotify-card" data-reveal-card>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+                <h3 style="font-size:1.05rem;">Spotify Embed</h3>
+                <span class="muted" style="font-size:0.75rem;">Kelola via Admin</span>
+              </div>
+              <div class="spotify-tabs" id="spotify-tabs"></div>
+              <div id="spotify-frame-wrap"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SOCIAL SECTION ==================== -->
+      <section id="social" class="page-section" data-section="social" aria-labelledby="social-heading">
+        <div class="section-header">
+          <span class="section-eyebrow">03 · Sosial Media</span>
+          <h2 id="social-heading" class="section-title" data-split-words>Tautan aktif untuk ngobrol atau kolaborasi.</h2>
+          <p class="section-lead">Salin username langsung atau buka profil di tab baru. Semua tautan bisa ditambah, diubah, dan diurutkan dari Admin Studio.</p>
+        </div>
+
+        <div class="social-grid" id="social-grid"></div>
+
+        <footer class="site-footer" id="footer-text">
+          © 2026 Belief Christiano Ronaldo Sumakul · Liquid Glass Personal Web v2
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== COMBINED BOTTOM TAB BAR + FLOATING PILL ==================== -->
+  <div class="liquid-dock-shell" id="liquid-dock-shell" aria-label="Navigasi dan pemutar mini">
+    <!-- Expandable Mini Player Sheet -->
+    <section class="mini-sheet" id="mini-sheet" data-lenis-prevent hidden aria-label="Panel pemutar mini">
+      <div class="sheet-head">
+        <div class="sheet-now">
+          <div class="sheet-art" id="sheet-art"></div>
+          <div style="min-width:0;">
+            <div class="sheet-title" id="sheet-title">Coastal Glass</div>
+            <div class="sheet-artist">
+              <span id="sheet-artist-text">Ambient Synth</span>
+              <span class="source-badge" id="sheet-source-badge">Ambient</span>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" id="btn-sheet-close" aria-label="Tutup panel mini">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div>
+        <input type="range" class="range-slider" id="sheet-seek" min="0" max="100" value="0" step="0.1" aria-label="Seek pemutar mini" />
+        <div class="sheet-time">
+          <span id="sheet-time-cur">0:00</span>
+          <span id="sheet-time-dur">--:--</span>
+        </div>
+      </div>
+
+      <div class="sheet-controls">
+        <button type="button" class="icon-btn" id="btn-sheet-shuffle" aria-label="Shuffle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-sheet-prev" aria-label="Sebelumnya">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+        </button>
+        <button type="button" class="pill-play-btn" style="width:46px;height:46px;" id="btn-sheet-play" aria-label="Putar atau jeda">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-sheet-next" aria-label="Berikutnya">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zm-10 12 8.5-6L6 6z"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-sheet-repeat" aria-label="Repeat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+        </button>
+      </div>
+
+      <div class="sheet-volume-row">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        <input type="range" class="range-slider" id="sheet-volume" min="0" max="1" step="0.01" value="0.72" aria-label="Volume mini player" />
+        <button type="button" class="btn btn-sm" id="btn-sheet-open-music">Pustaka</button>
+      </div>
+
+      <div class="sheet-queue" id="sheet-queue" data-lenis-prevent aria-label="Antrean lagu"></div>
+    </section>
+
+    <!-- Combined Capsule Row: Bottom Tab Bar + Floating Music Pill -->
+    <div class="dock-row">
+      <nav class="dock-bar" id="dock-bar" aria-label="Navigasi utama bawah">
+        <span class="dock-indicator" id="dock-indicator" aria-hidden="true"></span>
+        <button type="button" class="dock-tab is-active" data-dock-tab="home" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Home</span>
+        </button>
+        <button type="button" class="dock-tab" data-dock-tab="about">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+          <span>About</span>
+        </button>
+        <button type="button" class="dock-tab" data-dock-tab="music">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span>Music</span>
+        </button>
+        <button type="button" class="dock-tab" data-dock-tab="social">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+          <span>Social</span>
+        </button>
+        <button type="button" class="dock-tab" data-dock-tab="admin">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>Admin</span>
+        </button>
+      </nav>
+
+      <div class="floating-pill" id="floating-pill" role="region" aria-label="Floating music pill">
+        <button type="button" class="pill-trigger" id="pill-trigger" aria-expanded="false" aria-controls="mini-sheet">
+          <span class="pill-cover" id="pill-cover"></span>
+          <span class="pill-meta">
+            <span class="pill-title-row">
+              <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="pill-title" id="pill-title">Coastal Glass</span>
+            </span>
+            <span class="pill-sub" id="pill-sub">Ambient · Ketuk untuk detail</span>
+          </span>
+        </button>
+        <div class="pill-controls">
+          <button type="button" class="pill-play-btn" id="btn-pill-play" aria-label="Putar atau jeda musik">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <button type="button" class="icon-btn" style="width:34px;height:34px;" id="btn-pill-next" aria-label="Lagu berikutnya">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zm-10 12 8.5-6L6 6z"/></svg>
+          </button>
+        </div>
+        <div class="pill-progress-track" aria-hidden="true">
+          <div class="pill-progress-fill" id="pill-progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN STUDIO MODAL ==================== -->
+  <div class="modal-backdrop" id="admin-backdrop" hidden role="dialog" aria-modal="true" aria-label="Admin Studio">
+    <!-- Login View -->
+    <form class="admin-login-box" id="admin-login-box" data-lenis-prevent autocomplete="off">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div style="display:flex;align-items:center;gap:0.6rem;">
+          <span class="brand-orb" aria-hidden="true"></span>
+          <h2 style="font-size:1.2rem;">Admin Studio</h2>
+        </div>
+        <button type="button" class="icon-btn" id="btn-login-close" aria-label="Tutup login">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="muted" style="font-size:0.86rem;">Masuk untuk mengelola lagu file lokal, backsound, profil, sosial media, tema kaca, dan animasi.</p>
+      <div class="field">
+        <label for="login-user">Username</label>
+        <input class="input" id="login-user" name="username" required placeholder="admin" />
+      </div>
+      <div class="field">
+        <label for="login-pass">Password</label>
+        <input class="input" id="login-pass" name="password" type="password" required placeholder="••••••••" />
+      </div>
+      <p id="login-error" style="color:var(--danger);font-size:0.82rem;min-height:1.1em;"></p>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Masuk ke Dashboard</button>
+    </form>
+
+    <!-- Full Admin Dashboard -->
+    <div class="admin-dialog" id="admin-dialog" hidden>
+      <header class="admin-header">
+        <div class="admin-title-wrap">
+          <span class="brand-orb" aria-hidden="true"></span>
+          <h2>Admin Studio</h2>
+          <span class="source-badge is-file">v2</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.4rem;">
+          <button type="button" class="btn btn-sm" id="btn-admin-logout">Keluar</button>
+          <button type="button" class="icon-btn" id="btn-admin-close" aria-label="Tutup Admin Studio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </header>
+      <div class="admin-body">
+        <nav class="admin-tabs" id="admin-tabs" data-lenis-prevent aria-label="Menu Admin Studio"></nav>
+        <section class="admin-panel" id="admin-panel" data-lenis-prevent></section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAINTENANCE OVERLAY ==================== -->
+  <div class="maintenance-overlay" id="maintenance-overlay" hidden>
+    <div class="glass-card maintenance-card">
+      <span class="brand-orb" style="width:42px;height:42px;" aria-hidden="true"></span>
+      <h2 style="font-size:1.55rem;">Sedang Dirapikan Sebentar</h2>
+      <p class="secondary" id="maintenance-message">Situs sedang dalam pemeliharaan singkat. Silakan kembali sebentar lagi.</p>
+      <button type="button" class="btn btn-sm" id="btn-maintenance-admin">Masuk sebagai Admin</button>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts: GSAP + ScrollTrigger + Lenis (with automatic graceful offline fallback in motion.js) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+
+  <!-- App Modules (ordered cleanly) -->
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/sound-engine.js"></script>
+  <script defer src="js/backsound.js"></script>
+  <script defer src="js/player.js"></script>
+  <script defer src="js/caustics.js"></script>
+  <script defer src="js/spotify.js"></script>
+  <script defer src="js/motion.js"></script>
+  <script defer src="js/dock.js"></script>
+  <script defer src="js/router.js"></script>
+  <script defer src="js/admin.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
