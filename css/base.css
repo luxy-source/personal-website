@@ -1,0 +1,265 @@
+/* =====================================================================
+   base.css — Reset, Lenis integration, layout & accessibility
+   ===================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg-deep);
+}
+
+/* Official Lenis helper styles (inlined so no external CSS can fail) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.62;
+  color: var(--text-primary);
+  background:
+    radial-gradient(1100px 680px at 14% -8%, var(--bg-glow) 0%, transparent 62%),
+    radial-gradient(960px 620px at 90% 18%, var(--bg-accent-wash) 0%, transparent 60%),
+    radial-gradient(880px 580px at 50% 105%, var(--bg-mid) 0%, transparent 65%),
+    var(--bg-deep);
+  background-attachment: fixed;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.45s var(--ease-liquid), color 0.35s var(--ease-liquid);
+}
+
+body.modal-open {
+  overflow: hidden;
+  touch-action: none;
+}
+
+/* Background caustics canvas */
+#caustics-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-canvas);
+  pointer-events: none;
+  opacity: var(--caustics-alpha);
+  transition: opacity 0.45s var(--ease-liquid);
+}
+
+/* Subtle atmospheric film grain */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: radial-gradient(rgba(255,255,255,0.6) 0.55px, transparent 0.55px);
+  background-size: 4px 4px;
+}
+
+/* Accessibility skip link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: top var(--dur-fast) var(--ease-liquid);
+}
+.skip-link:focus {
+  top: 14px;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Layout shell */
+.site-shell {
+  position: relative;
+  z-index: var(--z-content);
+}
+
+.container {
+  width: min(100% - 2rem, var(--content-max-w));
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .container {
+    width: min(100% - 3rem, var(--content-max-w));
+  }
+}
+
+main {
+  padding-top: 86px;
+  /* Reserve generous space so Bottom Tab Bar + Floating Pill never cover content */
+  padding-bottom: calc(164px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 820px) {
+  main {
+    padding-top: 96px;
+    padding-bottom: calc(130px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Typography helpers */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  margin: 0;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+p {
+  margin: 0;
+}
+
+.prose-measure {
+  max-width: 65ch;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.secondary {
+  color: var(--text-secondary);
+}
+
+/* Word-by-word scroll reveal masks (created safely by motion.js) */
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.word-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+.js-word-space {
+  display: inline-block;
+  width: 0.24em;
+}
+
+/* Fallback hidden/reveal state when using IntersectionObserver */
+.io-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.62s var(--ease-liquid), transform 0.62s var(--ease-liquid);
+}
+.io-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Safe hidden helper */
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Subtle custom scrollbars inside drawers */
+[data-lenis-prevent] {
+  scrollbar-width: thin;
+  scrollbar-color: var(--glass-border-strong) transparent;
+}
+[data-lenis-prevent]::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+[data-lenis-prevent]::-webkit-scrollbar-thumb {
+  background: var(--glass-border-strong);
+  border-radius: 99px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .word-inner {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .io-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,147 @@
+/* =====================================================================
+   tokens.css — Belief Personal Web v2 (Liquid Glass)
+   Dusk (dark oceanic) & Frost (bright glacial) design tokens
+   ===================================================================== */
+
+:root {
+  /* Fluid typography: 0.78rem -> 4.1rem */
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --text-xs: clamp(0.78rem, 0.75rem + 0.14vw, 0.86rem);
+  --text-sm: clamp(0.86rem, 0.82rem + 0.18vw, 0.96rem);
+  --text-base: clamp(0.96rem, 0.92rem + 0.2vw, 1.06rem);
+  --text-lg: clamp(1.12rem, 1.04rem + 0.4vw, 1.35rem);
+  --text-xl: clamp(1.42rem, 1.24rem + 0.85vw, 1.95rem);
+  --text-2xl: clamp(1.85rem, 1.48rem + 1.65vw, 2.85rem);
+  --text-hero: clamp(2.35rem, 1.72rem + 2.85vw, 4.1rem);
+
+  /* Spacing rhythm */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.35rem;
+  --space-6: 1.75rem;
+  --space-8: 2.5rem;
+  --space-10: 3.5rem;
+  --space-12: 5rem;
+
+  /* Radii */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* Glass defaults (dynamically controlled by Admin Studio) */
+  --glass-blur: 22px;
+  --glass-alpha: 0.085;
+  --caustics-alpha: 0.65;
+
+  /* Motion easing */
+  --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 0.22s;
+  --dur-base: 0.42s;
+  --dur-slow: 0.75s;
+
+  /* Dock metrics */
+  --dock-max-w: 940px;
+  --dock-offset-bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  --content-max-w: 1120px;
+
+  /* Z-layers */
+  --z-canvas: 0;
+  --z-content: 10;
+  --z-topbar: 40;
+  --z-dock: 60;
+  --z-sheet: 70;
+  --z-modal: 90;
+  --z-toast: 120;
+  --z-maintenance: 110;
+}
+
+/* ---------- Dusk Theme (Default — Oceanic Dark) ---------- */
+:root,
+[data-theme="dusk"] {
+  color-scheme: dark;
+
+  --bg-deep: #0c1922;
+  --bg-mid: #102b3a;
+  --bg-glow: #164257;
+  --bg-accent-wash: #1b5c73;
+
+  --text-primary: #eef6f9;
+  --text-secondary: #b7ccd6;
+  --text-muted: #8ea9b6;
+
+  --accent: #7fd8e8;
+  --accent-strong: #53c3d8;
+  --accent-ink: #07202b;
+  --accent-soft: rgba(127, 216, 232, 0.16);
+  --accent-ring: rgba(127, 216, 232, 0.42);
+
+  --good: #5fe0b7;
+  --warn: #f4c96b;
+  --danger: #ff7e8a;
+
+  --glass-bg: rgba(20, 48, 63, calc(var(--glass-alpha) * 4.2));
+  --glass-bg-strong: rgba(13, 32, 43, 0.84);
+  --glass-bg-elevated: rgba(18, 44, 59, 0.90);
+  --glass-surface: rgba(255, 255, 255, var(--glass-alpha));
+  --glass-surface-hover: rgba(255, 255, 255, calc(var(--glass-alpha) + 0.055));
+
+  --glass-border: rgba(210, 240, 250, 0.16);
+  --glass-border-strong: rgba(210, 240, 250, 0.28);
+  --glass-specular: rgba(255, 255, 255, 0.24);
+  --glass-shadow: 0 18px 46px -14px rgba(2, 10, 16, 0.58), 0 2px 10px rgba(2, 10, 16, 0.28);
+  --glass-shadow-dock: 0 22px 54px -10px rgba(1, 8, 13, 0.72), 0 4px 16px rgba(1, 8, 13, 0.35);
+
+  --input-bg: rgba(7, 20, 28, 0.52);
+  --pill-active-bg: rgba(127, 216, 232, 0.22);
+  --pill-active-border: rgba(127, 216, 232, 0.42);
+  --divider: rgba(200, 232, 242, 0.11);
+}
+
+/* ---------- Frost Theme (Glacial Light) ---------- */
+[data-theme="frost"] {
+  color-scheme: light;
+
+  --bg-deep: #e4eef2;
+  --bg-mid: #cfe2ea;
+  --bg-glow: #badbe6;
+  --bg-accent-wash: #9fcadb;
+
+  --text-primary: #0d222c;
+  --text-secondary: #2d4c5a;
+  --text-muted: #4b6c7b;
+
+  --accent: #0f657a;
+  --accent-strong: #0a4e5f;
+  --accent-ink: #f3fbfe;
+  --accent-soft: rgba(15, 101, 122, 0.12);
+  --accent-ring: rgba(15, 101, 122, 0.36);
+
+  --good: #0e7c5b;
+  --warn: #9f6a08;
+  --danger: #b83244;
+
+  --glass-bg: rgba(246, 251, 253, calc(0.46 + var(--glass-alpha) * 2.1));
+  --glass-bg-strong: rgba(242, 249, 252, 0.88);
+  --glass-bg-elevated: rgba(248, 252, 254, 0.94);
+  --glass-surface: rgba(255, 255, 255, calc(0.38 + var(--glass-alpha) * 2.2));
+  --glass-surface-hover: rgba(255, 255, 255, calc(0.55 + var(--glass-alpha) * 2.2));
+
+  --glass-border: rgba(15, 65, 84, 0.14);
+  --glass-border-strong: rgba(15, 65, 84, 0.24);
+  --glass-specular: rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 18px 44px -16px rgba(15, 62, 82, 0.18), 0 2px 10px rgba(15, 62, 82, 0.08);
+  --glass-shadow-dock: 0 20px 48px -12px rgba(15, 62, 82, 0.24), 0 4px 14px rgba(15, 62, 82, 0.10);
+
+  --input-bg: rgba(255, 255, 255, 0.68);
+  --pill-active-bg: rgba(15, 101, 122, 0.15);
+  --pill-active-border: rgba(15, 101, 122, 0.32);
+  --divider: rgba(15, 65, 84, 0.10);
+}
